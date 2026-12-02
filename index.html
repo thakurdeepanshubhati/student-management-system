@@ -1,139 +1,818 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Management System</title>
-
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GLA EDU — GLA University Student Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" /> 
 </head>
-
 <body>
+  <!-- Top Navigation Bar -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#overview" class="brand-logo" data-nav="overview" aria-label="GLA EDU Home">
+        <img src="./assets/gla-university-logo.webp" alt="GLA University, Greater Noida Campus" class="university-logo" />
+        <span class="brand-text brand-product-name">EDU</span>
+      </a>
 
-<header>
-    <h1>Student Management System</h1>
-    <p>Frontend Engineering Project</p>
-</header>
+      <nav class="main-nav" id="mainNav" aria-label="Primary Navigation">
+        <button type="button" class="nav-link is-active" data-nav="overview">Dashboard</button>
+        <button type="button" class="nav-link" data-nav="students">Students</button>
+        <button type="button" class="nav-link" data-nav="courses">Courses</button>
+        <button type="button" class="nav-link" data-nav="attendance">Attendance</button>
+        <button type="button" class="nav-link" data-nav="analytics">Reports</button>
+      </nav>
 
-<div class="container">
-
-    <h2>Student Registration Form</h2>
-
-    <form id="studentForm">
-
-        <label>Student ID</label>
-        <input type="text" id="studentId" placeholder="Enter Student ID">
-
-        <label>Student Name</label>
-        <input type="text" id="studentName" placeholder="Enter Student Name">
-
-        <label>Email</label>
-        <input type="email" id="email" placeholder="Enter Email">
-
-        <label>Course</label>
-        <select id="course">
-            <option>B.Tech CSE</option>
-            <option>BCA</option>
-            <option>MCA</option>
-            <option>BBA</option>
-        </select>
-
-        <label>Semester</label>
-        <select id="semester">
-            <option>1st</option>
-            <option>2nd</option>
-            <option>3rd</option>
-            <option>4th</option>
-            <option>5th</option>
-            <option>6th</option>
-            <option>7th</option>
-            <option>8th</option>
-        </select>
-
-        <button type="button" onclick="addStudent()">
-            Add Student
+      <div class="header-actions">
+        <button type="button" class="btn-pill btn-primary" id="headerPortalBtn" data-nav="students">
+          <span>Student Portal</span>
+          <svg class="arrow-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17L17 7M17 7H8M17 7V16" />
+          </svg>
         </button>
 
-    </form>
-
-    <div class="total">
-        Total Students: <span id="total">3</span>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
     </div>
 
-    <h2>Student Records</h2>
-
-    <div class="search">
-        <input type="text"
-               id="search"
-               placeholder="Search student by name..."
-               onkeyup="searchStudent()">
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-drawer" id="mobileNavDrawer" hidden>
+      <button type="button" class="mobile-nav-link is-active" data-nav="overview">Dashboard</button>
+      <button type="button" class="mobile-nav-link" data-nav="students">Students</button>
+      <button type="button" class="mobile-nav-link" data-nav="courses">Courses</button>
+      <button type="button" class="mobile-nav-link" data-nav="attendance">Attendance</button>
+      <button type="button" class="mobile-nav-link" data-nav="analytics">Reports</button>
     </div>
+  </header>
 
-    <table>
+  <main id="appMain">
+    <!-- ============================================================
+         VIEW 1: LANDING & OVERVIEW
+    ============================================================ -->
+    <section id="view-overview" class="app-view is-active">
+      <div class="container">
+        <!-- Hero Section (Asymmetric 2-Column Split) -->
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="pill-badge">
+              <span class="status-dot"></span>
+              <span>Greater Noida Campus • Student Demo Portal</span>
+            </div>
 
-        <tr>
-            <th>ID</th>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Course</th>
-            <th>Semester</th>
-            <th>Action</th>
-        </tr>
+            <h1 class="hero-headline">
+              Welcome to GLA EDU<br />
+              Student Portal
+            </h1>
 
-        <tbody id="studentTable">
+            <p class="hero-subtitle">
+              A simple place for B.Tech CSE students to check class details, attendance, subjects, marks and campus updates. This is a student project made as a demo for a B.Tech CSE student at the Greater Noida campus.
+            </p>
 
+            <div class="hero-cta-row">
+              <button type="button" class="btn-pill btn-primary btn-lg" data-nav="students">
+                <span>View Student Records</span>
+                <svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17L17 7M17 7H8M17 7V16" />
+                </svg>
+              </button>
+
+              <button type="button" class="tour-trigger" id="openTourBtn">
+                <span class="circle-icon-btn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <polygon points="7 5 19 12 7 19 7 5" />
+                  </svg>
+                </span>
+                <span class="tour-label">Quick Guide</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-visual-wrap">
+            <div class="hero-image-card">
+              <img
+                src="./assets/gla-campus.webp"
+                alt="GLA University campus building"
+                class="hero-photo"
+              />
+            </div>
+
+            <!-- Overlapping Frosted Card: Top-Right Modules List -->
+            <div class="glass-card hero-float-top">
+              <div class="glass-card-head">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                  <path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9" />
+                </svg>
+                <span class="glass-meta">STUDENT LINKS</span>
+              </div>
+              <ul class="float-module-list">
+                <li><button type="button" data-nav="students">Student Records</button></li>
+                <li><button type="button" data-nav="attendance">Attendance</button></li>
+                <li><button type="button" data-nav="courses">My Courses</button></li>
+                <li><button type="button" data-nav="analytics">Reports</button></li>
+              </ul>
+              <div class="glass-card-foot">01 // 04</div>
+            </div>
+
+            <!-- Overlapping Frosted Card: Bottom-Left Quick Action -->
+            <button type="button" class="glass-card hero-float-bottom" data-nav="students">
+              <p class="float-prompt-text">Open student details and class records</p>
+              <span class="float-arrow">
+                <svg class="arrow-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17L17 7M17 7H8M17 7V16" />
+                </svg>
+              </span>
+            </button>
+
+            <!-- Editorial Circular Seal -->
+            <div class="editorial-seal" aria-hidden="true">
+              <svg viewBox="0 0 100 100" class="seal-svg">
+                <defs>
+                  <path id="sealPath" d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
+                </defs>
+                <text font-size="8.2" font-weight="600" letter-spacing="2.4" fill="#666666">
+                  <textPath href="#sealPath">GLA • ACADEMIC • SYSTEM •</textPath>
+                </text>
+              </svg>
+              <span class="seal-center">G</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Key Metrics & About Split -->
+        <div class="about-metrics-grid">
+          <!-- Left Column: Vertical KPI Stack -->
+          <div class="kpi-stack">
+            <div class="kpi-row">
+              <div class="kpi-icon-wrap">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </div>
+              <div class="kpi-content">
+                <div class="kpi-number">15</div>
+                <div class="kpi-caption">Sample Student Records</div>
+              </div>
+            </div>
+
+            <div class="kpi-row">
+              <div class="kpi-icon-wrap">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M9 12l2 2 4-4" />
+                </svg>
+              </div>
+              <div class="kpi-content">
+                <div class="kpi-number">Live</div>
+                <div class="kpi-caption">Attendance Demo</div>
+              </div>
+            </div>
+
+            <div class="kpi-row">
+              <div class="kpi-icon-wrap">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                </svg>
+              </div>
+              <div class="kpi-content">
+                <div class="kpi-number">5</div>
+                <div class="kpi-caption">Degree Programmes in Demo</div>
+              </div>
+            </div>
+
+            <div class="kpi-row">
+              <div class="kpi-icon-wrap">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                  <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                </svg>
+              </div>
+              <div class="kpi-content">
+                <div class="kpi-number">3rd</div>
+                <div class="kpi-caption">Example CSE Semester</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: About + Geometric Glass Prism -->
+          <div class="about-editorial">
+            <div class="about-copy">
+              <span class="eyebrow-label">ABOUT THIS PROJECT</span>
+              <h2 class="about-headline">
+                Made for everyday<br />
+                student work<br />
+                and class updates.
+              </h2>
+              <p class="about-desc">
+                A B.Tech CSE student can use this demo to see a sample profile, check attendance, view programme details and understand marks. The information shown here is sample data, not a live university record.
+              </p>
+              <button type="button" class="btn-pill btn-secondary" id="exploreModulesBtn">
+                <span>See Portal Sections</span>
+                <svg class="arrow-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17L17 7M17 7H8M17 7V16" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- Minimalist CSS/SVG Geometric Glass-Prism Graphic -->
+            <div class="prism-stage" aria-hidden="true">
+              <div class="prism-glow"></div>
+              <svg class="glass-prism-svg" viewBox="0 0 360 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="prismLightA" x1="40" y1="30" x2="310" y2="270" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
+                    <stop offset="45%" stop-color="#E7EBF0" stop-opacity="0.62" />
+                    <stop offset="100%" stop-color="#C8CFD8" stop-opacity="0.32" />
+                  </linearGradient>
+                  <linearGradient id="prismLightB" x1="80" y1="260" x2="290" y2="40" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#B9C2CD" stop-opacity="0.45" />
+                    <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.88" />
+                    <stop offset="100%" stop-color="#DDE3EA" stop-opacity="0.45" />
+                  </linearGradient>
+                  <linearGradient id="prismEdge" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
+                    <stop offset="100%" stop-color="#8A94A0" stop-opacity="0.45" />
+                  </linearGradient>
+                  <linearGradient id="prismShadow" x1="180" y1="250" x2="180" y2="310" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#111111" stop-opacity="0.14" />
+                    <stop offset="100%" stop-color="#111111" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Soft floor cast shadow -->
+                <ellipse cx="184" cy="276" rx="112" ry="20" fill="url(#prismShadow)" />
+
+                <!-- Back diagonal crystal beam -->
+                <polygon points="78,74 114,50 292,226 256,252" fill="url(#prismLightB)" stroke="url(#prismEdge)" stroke-width="1.2" />
+                <polygon points="114,50 132,68 308,240 292,226" fill="#FFFFFF" fill-opacity="0.55" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="0.9" />
+
+                <!-- Horizontal sweeping crystal beam -->
+                <polygon points="28,188 54,154 334,116 312,152" fill="url(#prismLightA)" stroke="url(#prismEdge)" stroke-width="1.2" />
+                <polygon points="28,188 312,152 312,174 34,210" fill="#CFD6DF" fill-opacity="0.42" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="0.9" />
+
+                <!-- Vertical-tilted foreground crystal beam -->
+                <polygon points="170,22 222,34 152,282 100,266" fill="url(#prismLightA)" stroke="#FFFFFF" stroke-width="1.4" />
+                <polygon points="222,34 242,56 172,296 152,282" fill="#E3E8EE" fill-opacity="0.58" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="1" />
+
+                <!-- Specular refraction facets at core intersection -->
+                <polygon points="145,142 198,134 176,184 128,176" fill="#FFFFFF" fill-opacity="0.65" stroke="#FFFFFF" stroke-width="1" />
+                <line x1="170" y1="22" x2="100" y2="266" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1.5" />
+                <line x1="54" y1="154" x2="334" y2="116" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="1.2" />
+                <circle cx="176" cy="156" r="2.5" fill="#FFFFFF" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <section class="student-info-panel" aria-label="Student information">
+          <div class="student-info-heading"><div>
+            <span class="eyebrow-label">B.TECH CSE • EXAMPLE SEMESTER 3</span>
+            <h2 class="section-title">Student dashboard</h2>
+            <p class="workspace-subtitle">These are sample details to show how a student portal can be used. Check official updates for actual subjects, dates and rooms.</p>
+          </div><span class="campus-chip">Greater Noida</span></div>
+          <div class="student-info-grid">
+            <div class="student-info-card"><h3>My Subjects</h3><ul><li>Data Structures</li><li>Object Oriented Programming</li><li>Database Management System</li><li>Computer Organization</li><li>Discrete Mathematics</li><li>Web Technology Lab</li></ul></div>
+            <div class="student-info-card"><h3>Sample Weekly Timetable</h3><div class="table-wrap"><table class="student-mini-table"><thead><tr><th>Day</th><th>Class</th><th>Time</th></tr></thead><tbody><tr><td>Mon</td><td>Data Structures</td><td>9:00 AM</td></tr><tr><td>Tue</td><td>OOP</td><td>10:00 AM</td></tr><tr><td>Wed</td><td>DBMS</td><td>11:00 AM</td></tr><tr><td>Thu</td><td>Computer Org.</td><td>9:00 AM</td></tr><tr><td>Fri</td><td>Web Tech Lab</td><td>1:00 PM</td></tr></tbody></table></div><p class="notice-note">Example timetable only. Actual classes and rooms may be different.</p></div>
+            <div class="student-info-card notice-card"><h3>Campus Notice</h3><p>Check exam dates, class changes and department notices before making plans.</p><p class="notice-note">Sample notice only — not an official announcement.</p><a href="https://noida.gla.ac.in/academic-notices" target="_blank" rel="noopener">Visit GLA Greater Noida Academic Notices</a></div>
+          </div>
+          <div class="local-note"><strong>Greater Noida student note:</strong> Keep your student ID card, class timetable and university updates handy. Check your travel route before leaving for campus, especially during busy hours.</div>
+        </section>
+
+        <!-- Core Modules Showcase -->
+        <div class="modules-section" id="coreModulesSection">
+          <div class="section-header-row">
+            <div>
+              <span class="eyebrow-label">MAIN SECTIONS</span>
+              <h2 class="section-title">What you can check</h2>
+            </div>
+            <button type="button" class="link-arrow-inline" data-nav="analytics">
+              <span>View Reports</span>
+              <svg class="arrow-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7M17 7H8M17 7V16" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="modules-grid">
+            <!-- Card 1: Dark Monolith -->
+            <article class="module-card module-card-dark" data-nav="students">
+              <img src="./assets/module-directory.webp" alt="Students studying together in a university library" class="module-card-bg" />
+              <div class="module-card-scrim dark-scrim"></div>
+              <div class="module-card-content">
+                <span class="module-tag">DIRECTORY</span>
+                <div class="module-card-body">
+                  <h3 class="module-title">Student Directory</h3>
+                  <p class="module-sub">Find, add and update student details</p>
+                </div>
+                <span class="module-circle-arrow" aria-hidden="true">
+                  <svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 17L17 7M17 7H8M17 7V16" />
+                  </svg>
+                </span>
+              </div>
+            </article>
+
+            <!-- Card 2: Architectural White Sky -->
+            <article class="module-card module-card-light" data-nav="attendance">
+              <img src="./assets/module-attendance.webp" alt="Average daily attendance calculation infographic" class="module-card-bg" />
+              <div class="module-card-scrim light-scrim"></div>
+              <div class="module-card-content">
+                <span class="module-tag tag-light">ATTENDANCE</span>
+                <div class="module-card-body">
+                  <h3 class="module-title">Daily Attendance</h3>
+                  <p class="module-sub">Real-Time Roll Call &amp; Status Tracking</p>
+                </div>
+                <span class="module-circle-arrow arrow-dark" aria-hidden="true">
+                  <svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 17L17 7M17 7H8M17 7V16" />
+                  </svg>
+                </span>
+              </div>
+            </article>
+
+            <!-- Card 3: Fluted Concrete -->
+            <article class="module-card module-card-light" data-nav="courses">
+              <img src="./assets/module-courses.webp" alt="Academic courses and grades timeline infographic" class="module-card-bg" />
+              <div class="module-card-scrim warm-scrim"></div>
+              <div class="module-card-content">
+                <span class="module-tag tag-light">COURSES</span>
+                <div class="module-card-body">
+                  <h3 class="module-title">Courses and Grades</h3>
+                  <p class="module-sub">View programmes, marks and grades</p>
+                </div>
+                <span class="module-circle-arrow arrow-dark" aria-hidden="true">
+                  <svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 17L17 7M17 7H8M17 7V16" />
+                  </svg>
+                </span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         VIEW 2: STUDENT DIRECTORY (FULL CRUD)
+    ============================================================ -->
+    <section id="view-students" class="app-view" hidden>
+      <div class="container workspace-container">
+        <div class="workspace-header">
+          <div>
+            <span class="eyebrow-label">STUDENT DETAILS</span>
+            <h1 class="workspace-title">Student Directory</h1>
+            <p class="workspace-subtitle">Find student details by name, student ID or department.</p>
+          </div>
+          <div class="workspace-header-actions">
+            <div class="mini-kpi-pill" id="directoryCountPill">15 Students</div>
+            <button type="button" class="btn-pill btn-primary" id="addStudentBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+              <span>Add Student</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Toolbar: Search + Filters -->
+        <div class="toolbar-card">
+          <div class="search-input-wrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input
+              type="text"
+              id="studentSearchInput"
+              class="input-control search-input"
+              placeholder="Search by student name, ID or email..."
+            />
+          </div>
+
+          <div class="filter-group">
+            <select id="deptFilterSelect" class="select-control" aria-label="Filter by Department">
+              <option value="All">All Departments</option>
+              <option value="Architecture">Architecture</option>
+              <option value="Computer Science">Computer Science</option>
+              <option value="Design &amp; Media">Design &amp; Media</option>
+              <option value="Economics">Economics</option>
+              <option value="Engineering">Engineering</option>
+            </select>
+
+            <select id="statusFilterSelect" class="select-control" aria-label="Filter by Status">
+              <option value="All">All Statuses</option>
+              <option value="Active">Active</option>
+              <option value="Probation">Probation</option>
+              <option value="Graduated">Graduated</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Data Table -->
+        <div class="surface-card table-card">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Student ID</th>
+                  <th>Department</th>
+                  <th>Semester</th>
+                  <th>GPA</th>
+                  <th>Attendance</th>
+                  <th>Status</th>
+                  <th class="text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="studentTableBody"></tbody>
+            </table>
+          </div>
+          <div class="empty-state" id="studentEmptyState" hidden>
+            <p class="empty-title">No matching students found</p>
+            <p class="empty-desc">Try adjusting your search query or department/status filters.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         VIEW 3: ATTENDANCE TRACKER
+    ============================================================ -->
+    <section id="view-attendance" class="app-view" hidden>
+      <div class="container workspace-container">
+        <div class="workspace-header">
+          <div>
+            <span class="eyebrow-label">DAILY ROLL CALL</span>
+            <h1 class="workspace-title">My Attendance</h1>
+            <p class="workspace-subtitle">See class-wise attendance. Demo records can be changed to Present, Late or Absent.</p>
+          </div>
+          <div class="attendance-summary-strip" id="attendanceSummaryStrip">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <div class="toolbar-card">
+          <div class="filter-group attendance-filters">
+            <div class="field-inline">
+              <label for="attendanceDateInput" class="inline-label">Session Date</label>
+              <input type="date" id="attendanceDateInput" class="input-control date-control" />
+            </div>
+
+            <div class="field-inline">
+              <label for="attendanceCourseSelect" class="inline-label">Course Filter</label>
+              <select id="attendanceCourseSelect" class="select-control">
+                <!-- Populated dynamically -->
+              </select>
+            </div>
+          </div>
+
+          <button type="button" class="btn-pill btn-secondary" id="markAllPresentBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 6L9 17l-5-5" />
+            </svg>
+            <span>Mark All Present</span>
+          </button>
+        </div>
+
+        <div class="surface-card table-card">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>ID</th>
+                  <th>Department</th>
+                  <th>Overall Attendance</th>
+                  <th class="text-right">Session Status</th>
+                </tr>
+              </thead>
+              <tbody id="attendanceTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         VIEW 4: COURSE & GRADE MANAGER
+    ============================================================ -->
+    <section id="view-courses" class="app-view" hidden>
+      <div class="container workspace-container">
+        <div class="workspace-header">
+          <div>
+            <span class="eyebrow-label">DEGREE PROGRAMMES</span>
+            <h1 class="workspace-title">Courses and Grades</h1>
+            <p class="workspace-subtitle">The list includes common programmes such as B.Tech CSE, IT, ECE, BBA and MBA. Select one to see sample student records and marks.</p>
+          </div>
+          <div class="mini-kpi-pill" id="coursesCountPill">5 Programmes</div>
+        </div>
+
+        <div class="courses-grid" id="coursesGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         VIEW 5: STUDENT REPORTS
+    ============================================================ -->
+    <section id="view-analytics" class="app-view" hidden>
+      <div class="container workspace-container">
+        <div class="workspace-header">
+          <div>
+            <span class="eyebrow-label">STUDENT REPORTS</span>
+            <h1 class="workspace-title">Reports</h1>
+            <p class="workspace-subtitle">Simple charts based on the sample student, attendance and marks data in this project.</p>
+          </div>
+          <button type="button" class="btn-pill btn-secondary" id="exportCsvBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>Export CSV</span>
+          </button>
+        </div>
+
+        <!-- Top Live KPI Strip -->
+        <div class="analytics-kpi-grid" id="analyticsKpiGrid"></div>
+
+        <!-- Charts Grid -->
+        <div class="analytics-charts-grid">
+          <div class="surface-card chart-card">
+            <div class="chart-head">
+              <div>
+                <span class="eyebrow-label">DISTRIBUTION</span>
+                <h3 class="chart-title">Enrollment by Department</h3>
+              </div>
+              <span class="chart-meta">Live Count</span>
+            </div>
+            <div id="deptBarChart" class="chart-body"></div>
+          </div>
+
+          <div class="surface-card chart-card">
+            <div class="chart-head">
+              <div>
+                <span class="eyebrow-label">STUDENT STATUS</span>
+                <h3 class="chart-title">Student Status Breakdown</h3>
+              </div>
+              <span class="chart-meta">Donut Ratio</span>
+            </div>
+            <div id="statusDonutChart" class="chart-body donut-layout"></div>
+          </div>
+
+          <div class="surface-card chart-card">
+            <div class="chart-head">
+              <div>
+                <span class="eyebrow-label">PERFORMANCE</span>
+                <h3 class="chart-title">GPA Distribution</h3>
+              </div>
+              <span class="chart-meta">4.0 Scale</span>
+            </div>
+            <div id="gpaBarChart" class="chart-body"></div>
+          </div>
+
+          <div class="surface-card chart-card">
+            <div class="chart-head">
+              <div>
+                <span class="eyebrow-label">ATTENDANCE</span>
+                <h3 class="chart-title">Weekly Attendance Demos</h3>
+              </div>
+              <span class="chart-meta">Recent Sessions</span>
+            </div>
+            <div id="weeklyAttendanceChart" class="chart-body"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimalist Architectural Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="./assets/gla-university-logo.webp" alt="GLA University" class="footer-university-logo" />
+        <span class="brand-text">GLA EDU</span>
+        <span class="footer-copy">Student Management System &copy; 2026</span>
+      </div>
+      <div class="footer-actions">
+        <button type="button" class="footer-link-btn" data-nav="overview">Dashboard</button>
+        <button type="button" class="footer-link-btn" data-nav="students">Directory</button>
+        <button type="button" class="footer-link-btn" data-nav="courses">Courses</button>
+        <button type="button" class="footer-link-btn" data-nav="analytics">Reports</button>
+        <button type="button" class="btn-pill btn-reset" id="resetDemoBtn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+          <span>Reset Demo Data</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       SLIDE-OVER DRAWER: ADD / EDIT / VIEW STUDENT
+  ============================================================ -->
+  <div class="overlay-backdrop" id="studentDrawerBackdrop" hidden>
+    <aside class="slide-drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawer-header">
+        <div>
+          <span class="eyebrow-label" id="drawerEyebrow">STUDENT RECORD</span>
+          <h2 class="drawer-title" id="drawerTitle">Add New Student</h2>
+        </div>
+        <button type="button" class="icon-close-btn" id="closeStudentDrawerBtn" aria-label="Close drawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Profile View Mode -->
+      <div id="studentProfileView" hidden></div>
+
+      <!-- Add / Edit Form Mode -->
+      <form id="studentForm" class="drawer-form" hidden>
+        <input type="hidden" id="formStudentUid" />
+
+        <div class="form-grid">
+          <div class="form-field form-field-full">
+            <label for="formName">Full Name</label>
+            <input type="text" id="formName" class="input-control" placeholder="e.g. Elena Vance" required />
+          </div>
+
+          <div class="form-field">
+            <label for="formStudentId">Student ID</label>
+            <input type="text" id="formStudentId" class="input-control" placeholder="GLA-2026-116" required />
+          </div>
+
+          <div class="form-field">
+            <label for="formEmail">Academic Email</label>
+            <input type="email" id="formEmail" class="input-control" placeholder="elena.vance@GLA.edu" required />
+          </div>
+
+          <div class="form-field">
+            <label for="formDepartment">Department</label>
+            <select id="formDepartment" class="select-control" required>
+              <option value="Architecture">Architecture</option>
+              <option value="Computer Science">Computer Science</option>
+              <option value="Design &amp; Media">Design &amp; Media</option>
+              <option value="Economics">Economics</option>
+              <option value="Engineering">Engineering</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="formSemester">Semester</label>
+            <select id="formSemester" class="select-control" required>
+              <option value="Sem 1">Sem 1</option>
+              <option value="Sem 2">Sem 2</option>
+              <option value="Sem 3">Sem 3</option>
+              <option value="Sem 4">Sem 4</option>
+              <option value="Sem 5">Sem 5</option>
+              <option value="Sem 6">Sem 6</option>
+              <option value="Sem 7">Sem 7</option>
+              <option value="Sem 8">Sem 8</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="formGpa">GPA (0.00 – 4.00)</label>
+            <input type="number" id="formGpa" class="input-control" min="0" max="4" step="0.01" placeholder="3.75" required />
+          </div>
+
+          <div class="form-field">
+            <label for="formStatus">Status</label>
+            <select id="formStatus" class="select-control" required>
+              <option value="Active">Active</option>
+              <option value="Probation">Probation</option>
+              <option value="Graduated">Graduated</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="drawer-footer">
+          <button type="button" class="btn-pill btn-secondary" id="cancelStudentFormBtn">Cancel</button>
+          <button type="submit" class="btn-pill btn-primary" id="saveStudentBtn">
+            <span>Save Record</span>
+            <svg class="arrow-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17L17 7M17 7H8M17 7V16" />
+            </svg>
+          </button>
+        </div>
+      </form>
+    </aside>
+  </div>
+
+  <!-- ============================================================
+       COURSE ROSTER & GRADING GLASSMORPHIC MODAL
+  ============================================================ -->
+  <div class="overlay-backdrop modal-center" id="courseModalBackdrop" hidden>
+    <div class="glass-modal" role="dialog" aria-modal="true" aria-labelledby="courseModalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow-label" id="courseModalCode">ARC 301</span>
+          <h2 class="drawer-title" id="courseModalTitle">Course Roster</h2>
+          <p class="modal-sub" id="courseModalMeta"></p>
+        </div>
+        <button type="button" class="icon-close-btn" id="closeCourseModalBtn" aria-label="Close course modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-enroll-bar">
+        <select id="enrollStudentSelect" class="select-control">
+          <option value="">Select a student to enroll...</option>
+        </select>
+        <button type="button" class="btn-pill btn-primary" id="enrollStudentBtn">
+          <span>Enroll Student</span>
+        </button>
+      </div>
+
+      <div class="modal-roster-wrap">
+        <table class="data-table">
+          <thead>
             <tr>
-                <td>101</td>
-                <td>Deepanshu Bhati</td>
-                <td>thakur.deepanshu.bhati.963@gmail.com</td>
-                <td>B.Tech CSE</td>
-                <td>2nd</td>
-                <td>
-                    <button class="delete" onclick="deleteStudent(this)">
-                        Delete
-                    </button>
-                </td>
+              <th>Student</th>
+              <th>ID</th>
+              <th>Numeric Grade (0–100)</th>
+              <th>Letter</th>
+              <th class="text-right">Roster</th>
             </tr>
+          </thead>
+          <tbody id="courseRosterBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
 
-            <tr>
-                <td>102</td>
-                <td>Rahul Sharma</td>
-                <td>rahul@gmail.com</td>
-                <td>BCA</td>
-                <td>1st</td>
-                <td>
-                    <button class="delete" onclick="deleteStudent(this)">
-                        Delete
-                    </button>
-                </td>
-            </tr>
+  <!-- ============================================================
+       SYSTEM TOUR GLASSMORPHIC MODAL
+  ============================================================ -->
+  <div class="overlay-backdrop modal-center" id="tourModalBackdrop" hidden>
+    <div class="glass-modal tour-modal" role="dialog" aria-modal="true" aria-labelledby="tourModalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow-label">PLATFORM WALKTHROUGH</span>
+          <h2 class="drawer-title" id="tourModalTitle">GLA Edu Quick Guide</h2>
+        </div>
+        <button type="button" class="icon-close-btn" id="closeTourModalBtn" aria-label="Close tour modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
 
-            <tr>
-                <td>103</td>
-                <td>Anjali Verma</td>
-                <td>anjali@gmail.com</td>
-                <td>MCA</td>
-                <td>3rd</td>
-                <td>
-                    <button class="delete" onclick="deleteStudent(this)">
-                        Delete
-                    </button>
-                </td>
-            </tr>
+      <div class="tour-steps-grid">
+        <div class="tour-step-card">
+          <span class="tour-num">01</span>
+          <h4>Student Directory</h4>
+          <p>Search student details, add a new record, edit information or remove a sample record.</p>
+          <button type="button" class="link-arrow-inline tour-jump" data-nav="students">Open Directory ↗</button>
+        </div>
+        <div class="tour-step-card">
+          <span class="tour-num">02</span>
+          <h4>My Attendance</h4>
+          <p>Choose a date and programme, then update a student attendance status.</p>
+          <button type="button" class="link-arrow-inline tour-jump" data-nav="attendance">Open Attendance ↗</button>
+        </div>
+        <div class="tour-step-card">
+          <span class="tour-num">03</span>
+          <h4>Courses and Grades</h4>
+          <p>Open a programme, check its student list and update sample marks. Grades are worked out automatically.</p>
+          <button type="button" class="link-arrow-inline tour-jump" data-nav="courses">Open Courses ↗</button>
+        </div>
+        <div class="tour-step-card">
+          <span class="tour-num">04</span>
+          <h4>Student Reports</h4>
+          <p>Charts show a quick summary of the sample records saved in this browser.</p>
+          <button type="button" class="link-arrow-inline tour-jump" data-nav="analytics">Open Reports ↗</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
-        </tbody>
+  <!-- Toast Notification -->
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite" hidden></div>
 
-    </table>
-
-</div>
-
-<footer>
-    <p>
-        © 2026 Student Management System | Developed by Deepanshu Bhati
-    </p>
-</footer>
-
-<script src="script.js"></script>
-
+  <script src="app.js"></script>
 </body>
 </html>
